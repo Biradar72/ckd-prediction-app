@@ -24,7 +24,7 @@ The application compares two prediction approaches side-by-side:
   - `GET /api/sample/{sample_type}` — Sample `healthy` and `at_risk` records
   - `GET /health` — Service health & model status
   - `GET /docs` & `GET /redoc` — Interactive OpenAPI documentation
-- **Alternative Entrypoints:** `flask_app.py` (Flask) and `app.py` (legacy Streamlit UI).
+- **Alternative Entrypoints:** `flask_app.py` (Flask) and `app.py` (FastAPI launcher).
 
 ---
 
