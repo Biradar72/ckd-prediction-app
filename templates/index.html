@@ -28,7 +28,7 @@
         <div class="brand-icon"><ion-icon name="pulse"></ion-icon></div>
         <div>
           <h1 class="brand-title">CKD Expert System</h1>
-          <p class="brand-subtitle">Clinical Decision Support &bull; XGBoost &amp; WHO Rule-Based API</p>
+          <p class="brand-subtitle">Educational ML Prototype &bull; XGBoost &amp; WHO-Style Rule Logic</p>
         </div>
       </div>
       
@@ -77,6 +77,11 @@
           <ion-icon name="refresh-outline"></ion-icon> Reset
         </button>
       </div>
+    </div>
+
+    <div class="disclaimer-banner" role="note">
+      <ion-icon name="information-circle-outline"></ion-icon>
+      <span><strong>Educational ML Project:</strong> This tool is a machine learning &amp; rule-based prototype for learning purposes only. It is <strong>not</strong> a clinically validated diagnostic system and should not be used for medical diagnosis.</span>
     </div>
 
     <!-- Diagnostic Grid (Form Left, Results Right) -->
@@ -285,7 +290,7 @@
           </div>
 
           <!-- Risk Meter Gauge -->
-          <div class="meter-container">
+          <div class="meter-container" id="meterContainer">
             <div class="meter-label-flex">
               <span>Estimated CKD Risk Probability</span>
               <span id="meterPercent" class="meter-val">15.8%</span>
@@ -345,7 +350,7 @@
   <!-- Footer -->
   <footer class="app-footer">
     <div>
-      <strong>CKD Clinical Diagnostic System &bull; Version 2.0.0</strong> &mdash; Built with FastAPI, XGBoost, and Scikit-Learn by Basavraj Biradar.
+      <strong>CKD Educational ML Prototype &bull; Version 2.0.0</strong> &mdash; Built with FastAPI, XGBoost, and Scikit-Learn by Basavraj Biradar. Not for clinical or medical diagnosis.
     </div>
   </footer>
 

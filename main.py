@@ -15,8 +15,8 @@ warnings.filterwarnings("ignore")
 
 # Initialize FastAPI App
 app = FastAPI(
-    title="Chronic Kidney Disease (CKD) Diagnostic API",
-    description="High-performance Clinical Decision Support REST API powered by XGBoost & WHO Rule-Based Expert Logic.",
+    title="Chronic Kidney Disease (CKD) Educational Prediction API",
+    description="Educational ML & rule-based REST API powered by XGBoost & WHO-style logic. Not a clinically validated diagnostic system.",
     version="2.0.0",
     docs_url="/docs",
     redoc_url="/redoc"
@@ -168,9 +168,10 @@ async def health_check():
     """System health check for cloud containers and monitoring."""
     return {
         "status": "healthy",
-        "service": "CKD Clinical Diagnostic API",
+        "service": "CKD Educational Prediction API",
         "framework": "FastAPI + ASGI",
         "model_loaded": model is not None,
+        "disclaimer": "Educational ML prototype only; not clinically validated.",
         "version": "2.0.0"
     }
 
@@ -332,6 +333,8 @@ async def predict_batch_csv(file: UploadFile = File(...)):
             "ckd_negative_count": total - ckd_count,
             "results": results
         }
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Batch processing error: {str(e)}")
 

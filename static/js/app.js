@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const riskBadge = document.getElementById('riskBadge');
   const meterFill = document.getElementById('meterFill');
   const meterPercent = document.getElementById('meterPercent');
+  const meterContainer = document.getElementById('meterContainer');
   const insightsList = document.getElementById('insightsList');
   const ruleBox = document.getElementById('ruleBox');
   const ruleAssessmentText = document.getElementById('ruleAssessmentText');
@@ -25,6 +26,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const batchResults = document.getElementById('batchResults');
 
   let currentEngine = 'ml';
+
+  function escapeHtml(val) {
+    return String(val ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
 
   // Toggle Mode
   tabML.addEventListener('click', () => {
@@ -84,6 +94,12 @@ document.addEventListener('DOMContentLoaded', () => {
     form.reset();
     resultPlaceholder.style.display = 'block';
     resultContent.style.display = 'none';
+    ruleBox.style.display = 'none';
+    rawJsonResponse.style.display = 'none';
+    rawJsonResponse.textContent = '';
+    csvFileInput.value = '';
+    batchResults.style.display = 'none';
+    batchResults.innerHTML = '';
   });
 
   // Toggle JSON response
@@ -141,6 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
     resultPlaceholder.style.display = 'none';
     resultContent.style.display = 'block';
     ruleBox.style.display = 'none';
+    if (meterContainer) meterContainer.style.display = 'block';
 
     rawJsonResponse.textContent = JSON.stringify(data, null, 2);
 
@@ -179,24 +196,20 @@ document.addEventListener('DOMContentLoaded', () => {
     resultPlaceholder.style.display = 'none';
     resultContent.style.display = 'block';
     ruleBox.style.display = 'block';
+    if (meterContainer) meterContainer.style.display = 'none';
 
     rawJsonResponse.textContent = JSON.stringify(data, null, 2);
 
-    outcomeTitle.textContent = "WHO Expert Logic Result";
+    outcomeTitle.textContent = "WHO-Style Rule Logic Result";
     outcomeMain.textContent = data.assessment;
-    outcomeConfidence.textContent = "Deterministic Clinical Decision Tree";
+    outcomeConfidence.textContent = "Deterministic Rule-Based Assessment (Non-Probabilistic)";
 
-    const isHigh = data.assessment.toLowerCase().includes('high') || data.assessment.toLowerCase().includes('possible');
+    const isHigh = data.assessment.toLowerCase().includes('high') || data.assessment.toLowerCase().includes('possible') || data.assessment.toLowerCase().includes('moderate');
     outcomeBox.className = isHigh ? 'outcome-box positive' : 'outcome-box negative';
     riskBadge.className = isHigh ? 'risk-badge high' : 'risk-badge low';
     riskBadge.textContent = data.assessment;
 
     ruleAssessmentText.textContent = data.assessment;
-
-    // Set estimated scale
-    const fakePercent = isHigh ? 85 : 12;
-    meterPercent.textContent = `${fakePercent}% (Rule Estimator)`;
-    meterFill.style.width = `${fakePercent}%`;
 
     insightsList.innerHTML = '';
     data.biomarker_insights.forEach(insight => {
@@ -231,16 +244,16 @@ document.addEventListener('DOMContentLoaded', () => {
       const resData = await res.json();
       renderBatchSummary(resData);
     } catch (err) {
-      batchResults.innerHTML = `<p style="color: #f87171;">⚠️ ${err.message}</p>`;
+      batchResults.innerHTML = `<p style="color: #f87171;">Error: ${escapeHtml(err.message)}</p>`;
     }
   });
 
   function renderBatchSummary(data) {
     let html = `
       <div style="margin-bottom: 0.75rem;">
-        <strong>Batch Evaluation Complete:</strong> Analyzed ${data.total_records} records.<br>
-        <span style="color: #f87171;">CKD Positive: ${data.ckd_positive_count}</span> | 
-        <span style="color: #34d399;">CKD Negative: ${data.ckd_negative_count}</span>
+        <strong>Batch Evaluation Complete:</strong> Analyzed ${Number(data.total_records)} records.<br>
+        <span style="color: #f87171;">CKD Positive: ${Number(data.ckd_positive_count)}</span> | 
+        <span style="color: #34d399;">CKD Negative: ${Number(data.ckd_negative_count)}</span>
       </div>
       <table style="width: 100%; text-align: left; font-size: 0.75rem; border-collapse: collapse;">
         <thead>
@@ -258,10 +271,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const color = r.is_ckd ? '#f87171' : '#34d399';
       html += `
         <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
-          <td style="padding: 4px;">${r.patient_index}</td>
-          <td style="padding: 4px; color: ${color}; font-weight: 600;">${r.prediction}</td>
-          <td style="padding: 4px;">${Math.round(r.ckd_probability * 100)}%</td>
-          <td style="padding: 4px;">${r.risk_level}</td>
+          <td style="padding: 4px;">${Number(r.patient_index)}</td>
+          <td style="padding: 4px; color: ${color}; font-weight: 600;">${escapeHtml(r.prediction)}</td>
+          <td style="padding: 4px;">${Math.round(Number(r.ckd_probability) * 100)}%</td>
+          <td style="padding: 4px;">${escapeHtml(r.risk_level)}</td>
         </tr>
       `;
     });

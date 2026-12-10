@@ -698,6 +698,26 @@ body {
   overflow-y: auto;
 }
 
+.disclaimer-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+  padding: 0.85rem 1.15rem;
+  border-radius: var(--radius-sm);
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: #fde68a;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.disclaimer-banner ion-icon {
+  font-size: 1.25rem;
+  color: var(--amber);
+  flex-shrink: 0;
+}
+
 /* ==========================================================================
    FOOTER
    ========================================================================== */
