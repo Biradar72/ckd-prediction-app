@@ -155,10 +155,12 @@ def analyze_biomarkers(data: dict) -> List[str]:
 # -------------------------------------------------------------
 # Web UI Endpoint
 # -------------------------------------------------------------
-@app.get("/", response_class=HTMLResponse, tags=["Web Interface"])
-async def serve_home(request: Request):
+@app.api_route("/", methods=["GET", "HEAD"], response_class=HTMLResponse, tags=["Web Interface"])
+async def serve_home():
     """Serves the interactive web diagnostic portal."""
-    return templates.TemplateResponse("index.html", {"request": request})
+    index_path = os.path.join(TEMPLATES_DIR, "index.html")
+    with open(index_path, "r", encoding="utf-8") as f:
+        return HTMLResponse(content=f.read())
 
 # -------------------------------------------------------------
 # Health Check Endpoint
